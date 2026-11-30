@@ -4,6 +4,7 @@ from django.db import models
 from django.db import models
 
 class Categoria(models.Model):
+    
     nome = models.CharField(max_length=100)
 
     def __str__(self):
@@ -11,6 +12,7 @@ class Categoria(models.Model):
     
 
 class Tarefa(models.Model):
+
     titulo = models.CharField(max_length=100)
     concluida = models.BooleanField(default=False)
     categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE)

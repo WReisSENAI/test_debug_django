@@ -10,7 +10,9 @@ from .models import Tarefa, Categoria
 def listar_tarefas(request):
     tarefas = Tarefa.objects.all()
     dados = [{"id": t.id, "titulo": t.titulo, "concluida": t.concluida} for t in tarefas]
-    return JsonResponse({"tarefas": dados}, status=200)
+ 
+    # return JsonResponse({"tarefas": dados}, status=200)
+    return render(request, "tarefas/lista_tarefas.html", {"tarefas": tarefas})
  
 def criar_tarefa(request):
     dados = json.loads(request.body)
